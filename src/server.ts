@@ -5,6 +5,7 @@ import cors from "cors";
 import morgan from "morgan";
 import errorHandle from "~/middleware/error-handler";
 import logger from "~/lib/logger";
+import MAIN_ROUTER from "./routes";
 
 const app = express();
 app.use(cors());
@@ -23,6 +24,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // API routes
+app.use("/api",MAIN_ROUTER)
 
 // Error handler middleware
 app.use(errorHandle);

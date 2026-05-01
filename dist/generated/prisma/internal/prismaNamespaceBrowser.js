@@ -48,7 +48,7 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.NullsOrder = exports.QueryMode = exports.SortOrder = exports.UserScalarFieldEnum = exports.TransactionIsolationLevel = exports.ModelName = exports.AnyNull = exports.JsonNull = exports.DbNull = exports.NullTypes = exports.Decimal = void 0;
+exports.JsonNullValueFilter = exports.NullsOrder = exports.QueryMode = exports.NullableJsonNullValueInput = exports.SortOrder = exports.SyncInventoryLogScalarFieldEnum = exports.SyncRunScalarFieldEnum = exports.SyncProductMapScalarFieldEnum = exports.ConfigScalarFieldEnum = exports.UserScalarFieldEnum = exports.TransactionIsolationLevel = exports.ModelName = exports.AnyNull = exports.JsonNull = exports.DbNull = exports.NullTypes = exports.Decimal = void 0;
 const runtime = __importStar(require("@prisma/client/runtime/index-browser"));
 exports.Decimal = runtime.Decimal;
 exports.NullTypes = {
@@ -75,7 +75,11 @@ exports.JsonNull = runtime.JsonNull;
  */
 exports.AnyNull = runtime.AnyNull;
 exports.ModelName = {
-    User: 'User'
+    User: 'User',
+    Config: 'Config',
+    SyncProductMap: 'SyncProductMap',
+    SyncRun: 'SyncRun',
+    SyncInventoryLog: 'SyncInventoryLog'
 };
 /*
  * Enums
@@ -93,9 +97,72 @@ exports.UserScalarFieldEnum = {
     password: 'password',
     createdAt: 'createdAt'
 };
+exports.ConfigScalarFieldEnum = {
+    id: 'id',
+    primaryStoreDomain: 'primaryStoreDomain',
+    excludedVendors: 'excludedVendors',
+    matchingKeys: 'matchingKeys',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+};
+exports.SyncProductMapScalarFieldEnum = {
+    id: 'id',
+    store1Domain: 'store1Domain',
+    store2Domain: 'store2Domain',
+    store1ProductId: 'store1ProductId',
+    store2ProductId: 'store2ProductId',
+    store1VariantId: 'store1VariantId',
+    store2VariantId: 'store2VariantId',
+    sku: 'sku',
+    vendor: 'vendor',
+    matchingKey: 'matchingKey',
+    isActive: 'isActive',
+    lastSyncedAt: 'lastSyncedAt',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+};
+exports.SyncRunScalarFieldEnum = {
+    id: 'id',
+    primaryStoreDomain: 'primaryStoreDomain',
+    secondaryStoreDomain: 'secondaryStoreDomain',
+    totalMatched: 'totalMatched',
+    totalUpdated: 'totalUpdated',
+    status: 'status',
+    message: 'message',
+    startedAt: 'startedAt',
+    finishedAt: 'finishedAt',
+    createdAt: 'createdAt'
+};
+exports.SyncInventoryLogScalarFieldEnum = {
+    id: 'id',
+    syncProductMapId: 'syncProductMapId',
+    syncRunId: 'syncRunId',
+    sourceStoreDomain: 'sourceStoreDomain',
+    targetStoreDomain: 'targetStoreDomain',
+    sourceOrderId: 'sourceOrderId',
+    sourceOrderName: 'sourceOrderName',
+    sourceLineItemId: 'sourceLineItemId',
+    sourceProductId: 'sourceProductId',
+    sourceVariantId: 'sourceVariantId',
+    targetProductId: 'targetProductId',
+    targetVariantId: 'targetVariantId',
+    sku: 'sku',
+    quantityDelta: 'quantityDelta',
+    sourceQuantityAfter: 'sourceQuantityAfter',
+    targetQuantityBefore: 'targetQuantityBefore',
+    targetQuantityAfter: 'targetQuantityAfter',
+    status: 'status',
+    message: 'message',
+    payload: 'payload',
+    createdAt: 'createdAt'
+};
 exports.SortOrder = {
     asc: 'asc',
     desc: 'desc'
+};
+exports.NullableJsonNullValueInput = {
+    DbNull: exports.DbNull,
+    JsonNull: exports.JsonNull
 };
 exports.QueryMode = {
     default: 'default',
@@ -104,4 +171,9 @@ exports.QueryMode = {
 exports.NullsOrder = {
     first: 'first',
     last: 'last'
+};
+exports.JsonNullValueFilter = {
+    DbNull: exports.DbNull,
+    JsonNull: exports.JsonNull,
+    AnyNull: exports.AnyNull
 };

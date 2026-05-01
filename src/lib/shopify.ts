@@ -2,7 +2,7 @@ import "@shopify/shopify-api/adapters/node";
 import { ApiVersion, shopifyApi } from "@shopify/shopify-api";
 import env from "~/env";
 
-type StoreKey = "store1" | "store2";
+export type StoreKey = "store1" | "store2";
 
 function parseScopes(scopeText: string): string[] {
   return scopeText
@@ -43,13 +43,29 @@ export const shopifyStore2 = createShopifyClient({
   shopDomain: env.SHOPIFY_2_DOMAIN,
 });
 
+export function getStoreDomain(store: StoreKey) {
+  return store === "store1" ? env.SHOPIFY_1_DOMAIN : env.SHOPIFY_2_DOMAIN;
+}
+
+export function getStoreKeyByDomain(domain: string): StoreKey {
+  if (domain === env.SHOPIFY_1_DOMAIN) {
+    return "store1";
+  }
+
+  if (domain === env.SHOPIFY_2_DOMAIN) {
+    return "store2";
+  }
+
+  throw new Error(`Unknown Shopify domain: ${domain}`);
+}
+
 export function getShopifyInstance(store: StoreKey) {
   return store === "store1" ? shopifyStore1 : shopifyStore2;
 }
 
 export function getShopifySession(store: StoreKey) {
   const instance = getShopifyInstance(store);
-  const domain = store === "store1" ? env.SHOPIFY_1_DOMAIN : env.SHOPIFY_2_DOMAIN;
+  const domain = getStoreDomain(store);
 
   return instance.session.customAppSession(domain);
 }

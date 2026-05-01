@@ -20,3 +20,98 @@ model User {
   password  String
   createdAt DateTime @default(now())
 }
+
+model Config {
+  id                 Int      @id @default(autoincrement())
+  primaryStoreDomain String
+  excludedVendors    String[] @default([])
+  matchingKeys       String[] @default([])
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  @@map("config")
+}
+
+model SyncProductMap {
+  id              Int       @id @default(autoincrement())
+  store1Domain    String
+  store2Domain    String
+  store1ProductId String
+  store2ProductId String
+  store1VariantId String?
+  store2VariantId String?
+  sku             String?
+  vendor          String?
+  matchingKey     String?
+  isActive        Boolean   @default(true)
+  lastSyncedAt    DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  logs SyncInventoryLog[]
+
+  @@unique([store1Domain, store1ProductId, store2Domain, store2ProductId])
+  @@index([store1VariantId])
+  @@index([store2VariantId])
+  @@index([sku])
+  @@index([vendor])
+  @@index([matchingKey])
+  @@index([isActive])
+  @@map("sync_product_map")
+}
+
+model SyncRun {
+  id                 Int       @id @default(autoincrement())
+  primaryStoreDomain String
+  secondaryStoreDomain String
+  totalMatched       Int       @default(0)
+  totalUpdated       Int       @default(0)
+  status             String    @default("PENDING")
+  message            String?
+  startedAt          DateTime  @default(now())
+  finishedAt         DateTime?
+  createdAt          DateTime  @default(now())
+
+  logs SyncInventoryLog[]
+
+  @@index([status])
+  @@index([startedAt])
+  @@map("sync_run")
+}
+
+model SyncInventoryLog {
+  id                    BigInt    @id @default(autoincrement())
+  syncProductMapId      Int?
+  syncRunId             Int?
+  sourceStoreDomain     String
+  targetStoreDomain     String
+  sourceOrderId         String?
+  sourceOrderName       String?
+  sourceLineItemId      String?
+  sourceProductId       String?
+  sourceVariantId       String?
+  targetProductId       String?
+  targetVariantId       String?
+  sku                   String?
+  quantityDelta         Int
+  sourceQuantityAfter   Int?
+  targetQuantityBefore  Int?
+  targetQuantityAfter   Int?
+  status                String    @default("PENDING")
+  message               String?
+  payload               Json?
+  createdAt             DateTime  @default(now())
+
+  syncProductMap SyncProductMap? @relation(fields: [syncProductMapId], references: [id], onDelete: SetNull)
+  syncRun       SyncRun?         @relation(fields: [syncRunId], references: [id], onDelete: SetNull)
+
+  @@index([syncProductMapId])
+  @@index([syncRunId])
+  @@index([sourceOrderId])
+  @@index([sourceLineItemId])
+  @@index([sourceStoreDomain])
+  @@index([targetStoreDomain])
+  @@index([status])
+  @@index([createdAt])
+  @@map("sync_inventory_log")
+}

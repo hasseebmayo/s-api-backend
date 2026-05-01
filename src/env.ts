@@ -4,6 +4,11 @@ import { expand } from "dotenv-expand";
 import path from "node:path";
 import { z } from "zod";
 
+const optionalNonEmptyString = z.preprocess(
+  (value) => (value === "" ? undefined : value),
+  z.string().min(1).optional(),
+);
+
 expand(
   config({
 
@@ -19,15 +24,18 @@ const EnvSchema = z.object({
   PORT_NO: z.coerce.number(),
   DATABASE_URL: z.string(),
   REDIS_URL: z.string(),
+  SYNC_WORKER_CONCURRENCY: z.coerce.number().int().positive().default(5),
   SHOPIFY_SCOPE: z.string().min(1),
   SHOPIFY_1_CLIENT_KEY: z.string().min(1),
   SHOPIFY_1_SECRET_KEY: z.string().min(1),
   SHOPIFY_1_ACCESS_TOKEN: z.string().min(1),
   SHOPIFY_1_DOMAIN: z.string().min(1),
+  SHOPIFY_1_LOCATION_ID: optionalNonEmptyString,
   SHOPIFY_2_CLIENT_KEY: z.string().min(1),
   SHOPIFY_2_SECRET_KEY: z.string().min(1),
   SHOPIFY_2_ACCESS_TOKEN: z.string().min(1),
   SHOPIFY_2_DOMAIN: z.string().min(1),
+  SHOPIFY_2_LOCATION_ID: optionalNonEmptyString,
   //   DATABASE_AUTH_TOKEN: z.string().optional(),
 });
 

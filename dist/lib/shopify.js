@@ -4,6 +4,8 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.shopifyStore2 = exports.shopifyStore1 = void 0;
+exports.getStoreDomain = getStoreDomain;
+exports.getStoreKeyByDomain = getStoreKeyByDomain;
 exports.getShopifyInstance = getShopifyInstance;
 exports.getShopifySession = getShopifySession;
 require("@shopify/shopify-api/adapters/node");
@@ -39,11 +41,23 @@ exports.shopifyStore2 = createShopifyClient({
     adminApiAccessToken: env_1.default.SHOPIFY_2_ACCESS_TOKEN,
     shopDomain: env_1.default.SHOPIFY_2_DOMAIN,
 });
+function getStoreDomain(store) {
+    return store === "store1" ? env_1.default.SHOPIFY_1_DOMAIN : env_1.default.SHOPIFY_2_DOMAIN;
+}
+function getStoreKeyByDomain(domain) {
+    if (domain === env_1.default.SHOPIFY_1_DOMAIN) {
+        return "store1";
+    }
+    if (domain === env_1.default.SHOPIFY_2_DOMAIN) {
+        return "store2";
+    }
+    throw new Error(`Unknown Shopify domain: ${domain}`);
+}
 function getShopifyInstance(store) {
     return store === "store1" ? exports.shopifyStore1 : exports.shopifyStore2;
 }
 function getShopifySession(store) {
     const instance = getShopifyInstance(store);
-    const domain = store === "store1" ? env_1.default.SHOPIFY_1_DOMAIN : env_1.default.SHOPIFY_2_DOMAIN;
+    const domain = getStoreDomain(store);
     return instance.session.customAppSession(domain);
 }
